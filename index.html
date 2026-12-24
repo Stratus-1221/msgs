@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<title>Msgs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23242a3a'/%3E%3Cpath d='M9 8v16' stroke='%23f2a869' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M16 11h8M16 17h6' stroke='%23e8e9ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="gate" hidden>
+  <form id="login">
+    <h1>Msgs</h1>
+    <p id="gate-note">Sign in to your server to see your texts.</p>
+    <label id="server-row">Server address
+      <input id="server" type="url" inputmode="url" placeholder="https://home.your-tailnet.ts.net" autocomplete="url">
+    </label>
+    <label>Password
+      <input id="password" type="password" autocomplete="current-password" required>
+    </label>
+    <p id="gate-error" class="error" role="alert"></p>
+    <button class="primary" type="submit">Sign in</button>
+    <button class="plain" type="button" id="try">Look around with made-up chats</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <aside id="side">
+    <header>
+      <input id="search" type="search" placeholder="Search chats and messages" aria-label="Search chats and messages" autocomplete="off">
+      <div id="filters" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="unread" aria-pressed="false">Unread</button>
+        <button type="button" data-filter="groups" aria-pressed="false">Groups</button>
+      </div>
+    </header>
+    <nav id="list" aria-label="Chats"></nav>
+    <footer>
+      <button type="button" class="plain" id="notify">Turn on notifications</button>
+      <button type="button" class="plain" id="logout">Sign out</button>
+    </footer>
+  </aside>
+  <section id="pane" aria-label="Conversation">
+    <p id="banner" role="status" hidden></p>
+    <p id="empty">Pick a chat to read it here.</p>
+    <div id="chat" hidden>
+      <header>
+        <button type="button" class="plain" id="back">Chats</button>
+        <div id="who"><h2 id="title"></h2><p id="subtitle"></p></div>
+      </header>
+      <div id="scroll" tabindex="0" aria-label="Messages"><div id="thread"></div></div>
+      <button type="button" id="jump" hidden>Newest</button>
+      <form id="compose">
+        <div id="replying" hidden><span id="replying-text"></span><button type="button" class="plain" id="reply-cancel">Cancel</button></div>
+        <div class="row">
+          <textarea id="text" rows="1" placeholder="Write a message" aria-label="Write a message" maxlength="5000"></textarea>
+          <button class="primary" type="submit" id="send" disabled>Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

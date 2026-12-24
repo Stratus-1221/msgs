@@ -1,0 +1,14 @@
+# Copy to ~/.config/systemd/user/msgs.service
+[Unit]
+Description=Msgs web server
+After=network-online.target
+
+[Service]
+# Change the path if you put the folder somewhere else. To let the GitHub Pages
+# copy connect too, add:  --origin https://msgs.stratus1221.dev
+ExecStart=/usr/bin/python3 %h/msgs/server/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
